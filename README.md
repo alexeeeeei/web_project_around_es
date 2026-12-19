@@ -7,6 +7,8 @@ Página web interactiva donde se muestra un perfil y una galería de fotografía
 ## Funcionalidad
 
 - Editar el nombre y la descripción del perfil mediante una ventana emergente.
+- Validar los formularios en tiempo real, con mensajes de error y botón de envío inactivo mientras haya datos incorrectos.
+- Cerrar las ventanas emergentes con el botón de cierre, con la tecla Esc o haciendo clic fuera de ellas.
 - Mostrar las tarjetas iniciales generadas con JavaScript a partir de un array.
 - Agregar tarjetas nuevas con un título y el enlace de una imagen.
 - Marcar y desmarcar tarjetas con "Me gusta".
@@ -21,7 +23,8 @@ Los cambios no se guardan al recargar la página, porque el proyecto todavía no
 - HTML5 semántico
 - CSS3 con Flexbox, Grid y consultas de medios
 - Metodología BEM
-- JavaScript y manipulación del DOM
+- JavaScript modular y manipulación del DOM
+- Validación de formularios con la Constraint Validation API
 - Git y GitHub
 
 ## Enlace al proyecto

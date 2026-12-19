@@ -1,3 +1,5 @@
+import { setEventListeners, resetValidation } from "./validate.js";
+
 const initialCards = [
   {
     name: "Valle de Yosemite",
@@ -55,10 +57,18 @@ const cardTemplate = document
 
 function openModal(modal) {
   modal.classList.add("popup_is-opened");
+  document.addEventListener("keydown", handleEscapeKeydown);
 }
 
 function closeModal(modal) {
   modal.classList.remove("popup_is-opened");
+  document.removeEventListener("keydown", handleEscapeKeydown);
+}
+
+function handleEscapeKeydown(evt) {
+  if (evt.key === "Escape") {
+    closeModal(document.querySelector(".popup_is-opened"));
+  }
 }
 
 function fillProfileForm() {
@@ -68,7 +78,13 @@ function fillProfileForm() {
 
 function handleOpenEditModal() {
   fillProfileForm();
+  resetValidation(editProfileForm);
   openModal(editProfilePopup);
+}
+
+function handleOpenNewCardModal() {
+  resetValidation(newCardForm);
+  openModal(newCardPopup);
 }
 
 function handleProfileFormSubmit(evt) {
@@ -128,9 +144,7 @@ function handleCardFormSubmit(evt) {
 editProfileButton.addEventListener("click", handleOpenEditModal);
 editProfileForm.addEventListener("submit", handleProfileFormSubmit);
 
-addCardButton.addEventListener("click", function () {
-  openModal(newCardPopup);
-});
+addCardButton.addEventListener("click", handleOpenNewCardModal);
 newCardForm.addEventListener("submit", handleCardFormSubmit);
 
 popups.forEach(function (popup) {
@@ -139,8 +153,15 @@ popups.forEach(function (popup) {
   closeButton.addEventListener("click", function () {
     closeModal(popup);
   });
+  popup.addEventListener("mousedown", function (evt) {
+    if (evt.target === popup) {
+      closeModal(popup);
+    }
+  });
 });
 
 initialCards.forEach(function (card) {
   renderCard(card.name, card.link, cardsList);
 });
+
+setEventListeners();
